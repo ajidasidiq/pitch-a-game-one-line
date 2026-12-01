@@ -41,6 +41,11 @@ def main() -> int:
     if len(text.splitlines()) != 1:
         print("entry must be a single line", file=sys.stderr)
         return 1
+    if ":" not in text:
+        # The judge's first criterion is that the line names the game
+        # and its hook: "PATCH DAY:" names the game, the rest is the hook.
+        print("entry must name the game before its hook", file=sys.stderr)
+        return 1
     if MESSAGE != MESSAGE.strip():
         print("entry must not have leading or trailing whitespace",
               file=sys.stderr)
